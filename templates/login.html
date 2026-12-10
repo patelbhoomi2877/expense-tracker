@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker - Login</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="center">
+  <div class="card auth">
+    <h1>💰 Expense Tracker</h1>
+    <input id="username" placeholder="Username" autocomplete="username">
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+    <p id="msg" class="msg"></p>
+    <div class="row">
+      <button onclick="submitAuth('login')">Login</button>
+      <button class="secondary" onclick="submitAuth('register')">Register</button>
+    </div>
+  </div>
+  <script>
+    async function submitAuth(kind) {
+      const msg = document.getElementById("msg");
+      const res = await fetch("/api/" + kind, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("username").value,
+          password: document.getElementById("password").value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { msg.textContent = data.error; return; }
+      if (kind === "register") { msg.style.color = "green"; msg.textContent = "Registered! Have login karo."; return; }
+      location.href = "/";
+    }
+  </script>
+</body>
+</html>
